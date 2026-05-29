@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake | Interactive Games</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        body {
+            margin: 0; padding: 0; font-family: 'Inter', sans-serif;
+            background: #FAFAFA; color: #333; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; min-height: 100vh;
+        }
+        .container {
+            background: #FFFFFF; padding: 50px; border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04); text-align: center;
+        }
+        h1 { font-size: 2.5rem; color: #111; margin: 0 0 10px 0; font-weight: 600; letter-spacing: -0.5px; }
+        p { color: #888; margin-bottom: 30px; font-size: 1.1rem; }
+        canvas {
+            background: #F8F9FA; border-radius: 12px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+            border: 2px solid #F0F0F0;
+        }
+        .controls { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; width: 400px; }
+        .score-board { font-size: 20px; font-weight: 600; color: #333; }
+        .btn {
+            padding: 12px 30px; background: #2E7D32;
+            color: #FFF; border: none; border-radius: 30px;
+            font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.2);
+        }
+        .btn:hover { background: #1B5E20; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3); }
+        .back-link { position: absolute; top: 40px; left: 40px; color: #888; text-decoration: none; font-weight: 600; transition: color 0.3s; }
+        .back-link:hover { color: #111; }
+        .game-over { color: #D32F2F; font-weight: 600; margin-top: 15px; font-size: 18px; display: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
+    <div class="container">
+        <h1>Snake Game</h1>
+        <p>Use arrow keys to move. Collect the blocks to grow.</p>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div id="gameOver" class="game-over">Game Over! Press Restart.</div>
+        <div class="controls">
+            <div class="score-board">Score: <span id="score">0</span></div>
+            <button class="btn" onclick="resetGame()">Restart</button>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const scoreElement = document.getElementById("score");
+        const gameOverElement = document.getElementById("gameOver");
+
+        const boxSize = 20;
+        let snake = [];
+        let food = {};
+        let score = 0;
+        let d;
+        let gameLoop;
+        let isGameOver = false;
+
+        document.addEventListener("keydown", direction);
+
+        function direction(event) {
+            if(event.keyCode == 37 && d != "RIGHT") { d = "LEFT"; }
+            else if(event.keyCode == 38 && d != "DOWN") { d = "UP"; }
+            else if(event.keyCode == 39 && d != "LEFT") { d = "RIGHT"; }
+            else if(event.keyCode == 40 && d != "UP") { d = "DOWN"; }
+        }
+
+        function init() {
+            snake = [];
+            snake[0] = { x: 9 * boxSize, y: 10 * boxSize };
+            food = {
+                x: Math.floor(Math.random() * 19 + 1) * boxSize,
+                y: Math.floor(Math.random() * 19 + 1) * boxSize
+            };
+            score = 0;
+            d = "RIGHT";
+            scoreElement.innerText = score;
+            isGameOver = false;
+            gameOverElement.style.display = "none";
+        }
+
+        function draw() {
+            if(isGameOver) return;
+            
+            // Clear canvas
+            ctx.fillStyle = "#F8F9FA";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Snake
+            for(let i = 0; i < snake.length; i++) {
+                ctx.fillStyle = (i == 0) ? "#2E7D32" : "#81C784";
+                ctx.beginPath();
+                ctx.roundRect(snake[i].x, snake[i].y, boxSize-2, boxSize-2, 4);
+                ctx.fill();
+            }
+
+            // Draw Food
+            ctx.fillStyle = "#E64A19";
+            ctx.beginPath();
+            ctx.roundRect(food.x, food.y, boxSize-2, boxSize-2, 6);
+            ctx.fill();
+
+            // Old head position
+            let snakeX = snake[0].x;
+            let snakeY = snake[0].y;
+
+            // Which direction
+            if(d == "LEFT") snakeX -= boxSize;
+            if(d == "UP") snakeY -= boxSize;
+            if(d == "RIGHT") snakeX += boxSize;
+            if(d == "DOWN") snakeY += boxSize;
+
+            // If snake eats food
+            if(snakeX == food.x && snakeY == food.y) {
+                score++;
+                scoreElement.innerText = score;
+                food = {
+                    x: Math.floor(Math.random() * 19 + 1) * boxSize,
+                    y: Math.floor(Math.random() * 19 + 1) * boxSize
+                };
+            } else {
+                snake.pop(); // Remove the tail
+            }
+
+            let newHead = { x: snakeX, y: snakeY };
+
+            // Game Over conditions
+            if(snakeX < 0 || snakeX >= canvas.width || snakeY < 0 || snakeY >= canvas.height || collision(newHead, snake)) {
+                clearInterval(gameLoop);
+                isGameOver = true;
+                gameOverElement.style.display = "block";
+                return;
+            }
+
+            snake.unshift(newHead);
+        }
+
+        function collision(head, array) {
+            for(let i = 0; i < array.length; i++) {
+                if(head.x == array[i].x && head.y == array[i].y) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function resetGame() {
+            clearInterval(gameLoop);
+            init();
+            gameLoop = setInterval(draw, 100);
+        }
+
+        resetGame();
+    </script>
+</body>
+</html>
