@@ -321,6 +321,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalBody     = document.getElementById('modal-dynamic-body');
 
     const CASE_DATA = {
+        'sakhi-case': `
+            <div class="case-study-body">
+                <div class="case-study-header">
+                    <span class="category">Social Impact &amp; Wellness • Live on Vercel</span>
+                    <h2>Sakhi</h2>
+                </div>
+                <div class="case-hero-svg">
+                    <svg width="100%" height="240" viewBox="0 0 700 240" fill="none">
+                        <rect width="700" height="240" fill="url(#sakhi-modal-g)"/>
+                        <text x="50%" y="55%" text-anchor="middle" fill="#FFFFFF" font-family="'Clash Display',sans-serif" font-size="24" letter-spacing="5">SAKHI PLATFORM</text>
+                        <defs>
+                            <linearGradient id="sakhi-modal-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#C2185B"/>
+                                <stop offset="100%" stop-color="#F48FB1"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h3 class="case-section-title">Project Overview</h3>
+                <p class="case-p">Sakhi is a platform designed to provide support, awareness, guidance, and accessible resources through a simple and user-friendly digital experience. The project is driven by a deep focus on user-centered design, social impact, and digital accessibility.</p>
+                <h3 class="case-section-title">Core Principles</h3>
+                <ul class="case-bullets">
+                    <li><span>•</span> <strong>User-Centered Design:</strong> Built around the emotional and physical journey of users seeking wellness and guidance.</li>
+                    <li><span>•</span> <strong>Accessibility:</strong> High-contrast themes, clear typography, and screen-reader friendly layouts.</li>
+                    <li><span>•</span> <strong>Social Impact:</strong> Providing resources to empower individuals and raise awareness in local communities.</li>
+                    <li><span>•</span> <strong>Clean Interface:</strong> A minimalist layout that reduces cognitive load and promotes a calm, reassuring experience.</li>
+                    <li><span>•</span> <strong>Meaningful UX:</strong> Prioritizing connection and support through carefully structured content.</li>
+                </ul>
+                <div class="case-gallery-placeholder">
+                    <div class="gallery-box"><svg width="100%" height="140"><rect width="100%" height="100%" fill="#FCE4EC"/><text x="50%" y="50%" text-anchor="middle" fill="#C2185B" font-family="sans-serif" font-size="13">Guidance Center</text></svg></div>
+                    <div class="gallery-box"><svg width="100%" height="140"><rect width="100%" height="100%" fill="#F8BBD0"/><text x="50%" y="50%" text-anchor="middle" fill="#C2185B" font-family="sans-serif" font-size="13">Resources Directory</text></svg></div>
+                </div>
+                <a href="https://sakhi-tau-eight.vercel.app/" target="_blank" class="btn-primary" style="display:inline-flex;margin-top:16px;">Visit Live Website →</a>
+            </div>
+        `,
         'agro-case': `
             <div class="case-study-body">
                 <div class="case-study-header">
